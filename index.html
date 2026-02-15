@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Физический тренажёр</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div id="menu">
+            <h1>Физический тренажёр</h1>
+            <p>Выберите режим (10 случайных вопросов):</p>
+            <div class="menu-grid">
+                <button onclick="startApp('all')">Все разделы</button>
+                <button onclick="startApp('mechanics')">Механика</button>
+                <button onclick="startApp('thermo')">Термодинамика и молекулярная физика</button>
+                <button onclick="startApp('electrodynamics')">Электричество</button>
+				<button onclick="startApp('oscillations')">Колебания и волны</button>
+                <button onclick="startApp('optics')">Оптика и квантовая физика</button>
+            </div>
+        </div>
+        <div id="quiz" class="hidden">
+            <div class="progress-info">
+                <span id="progress-text">Вопрос 0 из 10</span>
+            </div>
+            <div class="progress-container">
+                <div id="progress-bar"></div>
+            </div>
+            <div class="card">
+                <h2 id="question-text">Загрузка...</h2>
+                <input type="text" id="answer-input" placeholder="Введите ответ" autocomplete="off">
+                <div id="keyboard" class="keyboard">
+                    <button type="button" onclick="insertSymbol('ρ')">ρ</button>
+                    <button type="button" onclick="insertSymbol('ν')">ν</button>
+                    <button type="button" onclick="insertSymbol('λ')">λ</button>
+                    <button type="button" onclick="insertSymbol('Δ')">Δ</button>
+                    <button type="button" onclick="insertSymbol('²')">²</button>
+                    <button type="button" onclick="insertSymbol('³')">³</button>
+                    <button type="button" onclick="insertSymbol('η')">η</button>
+                    <button type="button" onclick="insertSymbol('ε')">ε</button>
+					<button type="button" onclick="insertSymbol('μ')">μ</button>
+					<button type="button" onclick="insertSymbol('ω')">ω</button>
+					<button type="button" onclick="insertSymbol('π')">π</button>
+					<button type="button" onclick="insertSymbol('φ')">φ</button>
+					<button type="button" onclick="insertSymbol('α')">α</button>
+                </div>
+                <button id="submit-btn" class="main-btn">Проверить</button>
+            </div>
+            <p id="feedback"></p>
+        </div>
+    </div>
+    <script src="script.js"></script>
+	<div id="welcome-modal" class="modal">
+    <div class="modal-content">
+        <h2>⚛️ Как пользоваться тренажёром</h2>
+        <ul style="line-height: 1.8;">
+            <li><b>Обозначения:</b> вводи латиницей (например, <code>p, V, T, v</code>).</li>
+            <li><b>Единицы измерения:</b> пиши <u>только русскими буквами</u> (например, <code>паскаль, джоуль, кг</code>).</li>
+            <li><b>Формулы:</b> пиши <u>только латинскими буквами,</u></b> используй <code>/</code> для дробей и <code>sqrt()</code> для корней.</li>
+            <li><b>Регистр:</b> не имеет значения (<i>Па</i> или <i>па</i> — система поймет).</li>
+        </ul>
+        <button id="close-modal">Начать тренировку</button>
+    </div>
+</div>
+</body>
+</html>
